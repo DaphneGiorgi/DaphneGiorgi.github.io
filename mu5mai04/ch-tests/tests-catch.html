@@ -463,9 +463,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>à compiler en utilisant <code>CMake</code> :</p>
 <blockquote class="blockquote">
-<p>cmake ..</p>
+<p>cmake -B build</p>
 </blockquote>
 <p>en spécifiant l’option <code>-D CMAKE_INSTALL_PREFIX=~/local/install_catch2</code> si vous avez une install locale de Catch2.</p>
+<blockquote class="blockquote">
+<p>cmake –build build</p>
+</blockquote>
 <div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp"># </span><span class="er">CMakeLists.txt</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cmake_minimum_required<span class="op">(</span>VERSION <span class="fl">3.16</span><span class="op">)</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>project<span class="op">(</span>Catch2Examples LANGUAGES CXX<span class="op">)</span></span>
@@ -474,6 +477,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>add_executable<span class="op">(</span>test test<span class="op">.</span>cpp<span class="op">)</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>target_link_libraries<span class="op">(</span>test PRIVATE Catch2<span class="op">::</span>Catch2WithMain<span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Il est aussi possible de spécifier le chemin vers l’install locale de la librairie directement dans le <code>CMakeLists.txt</code>, via la commande <code>list(APPEND CMAKE_PREFIX_PATH "~/local/install_catch2")</code>.</p>
 
 
 </section>
