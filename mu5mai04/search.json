@@ -405,5 +405,80 @@
       "DOXYGEN",
       "<span class='chapter-number'>27</span>  <span class='chapter-title'>Evaluation</span>"
     ]
+  },
+  {
+    "objectID": "04-tests.html",
+    "href": "04-tests.html",
+    "title": "CI ET TESTS",
+    "section": "",
+    "text": "Objectifs\nSommaire :\n28  Catch2  29  Structure de project  30  Intégration continue (CI)  31  Evaluation",
+    "crumbs": [
+      "CI ET TESTS"
+    ]
+  },
+  {
+    "objectID": "04-tests.html#objectifs",
+    "href": "04-tests.html#objectifs",
+    "title": "CI ET TESTS",
+    "section": "",
+    "text": "Comprendre les bases des tests unitaires avec Catch2",
+    "crumbs": [
+      "CI ET TESTS"
+    ]
+  },
+  {
+    "objectID": "ch-tests/tests-catch.html",
+    "href": "ch-tests/tests-catch.html",
+    "title": "28  Catch2",
+    "section": "",
+    "text": "Catch2 est un outil de test C++ puissant et moderne, qui met l’accent sur la simplicité et la facilité d’utilisation.\n\nInstall\nPour installer la dernière version (v3) de Catch2 :\n$ git clone https://github.com/catchorg/Catch2.git\n$ cd Catch2\n$ cmake -B build -DCMAKE_INSTALL_PREFIX=~/local/install_catch2\n$ cmake --build build --target install\n\n\nTest\nTester la libraire avec l’exemple suivant\n// test.cpp\n#include &lt;catch2/catch_test_macros.hpp&gt;\n\nstatic int Factorial( int number ) {\n   return number &lt;= 1 ? number : Factorial( number - 1 ) * number;  // fail\n //return number &lt;= 1 ? 1      : Factorial( number - 1 ) * number;  // pass\n}\n\n\nTEST_CASE( \"Factorial of 0 is 1 (fail)\", \"[single-file]\" ) {\n    REQUIRE( Factorial(0) == 1 );\n}\n\nTEST_CASE( \"Factorials of 1 and higher are computed (pass)\", \"[single-file]\" ) {\n    REQUIRE( Factorial(1) == 1 );\n    REQUIRE( Factorial(2) == 2 );\n    REQUIRE( Factorial(3) == 6 );\n    REQUIRE( Factorial(10) == 3628800 );\n}\nà compiler en utilisant CMake :\n\ncmake ..\n\nen spécifiant l’option -D CMAKE_INSTALL_PREFIX=~/local/install_catch2 si vous avez une install locale de Catch2.\n# CMakeLists.txt\ncmake_minimum_required(VERSION 3.16)\nproject(Catch2Examples LANGUAGES CXX)\n\nfind_package(Catch2 3 REQUIRED)\n\nadd_executable(test test.cpp)\ntarget_link_libraries(test PRIVATE Catch2::Catch2WithMain)",
+    "crumbs": [
+      "CI ET TESTS",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>Catch2</span>"
+    ]
+  },
+  {
+    "objectID": "ch-tests/tests-catch-structure.html",
+    "href": "ch-tests/tests-catch-structure.html",
+    "title": "29  Structure de project",
+    "section": "",
+    "text": "L’arborescence d’un projet avec tests intégrés est typiquement :\nCalculatorProject/\n├── src/\n│   └── Calculator.cpp\n├── include/\n│   └── Calculator.h\n├── tests/\n│   └── test_calculator.cpp\n├── CMakeLists.txt\n└── README.md\nEn reprenant l’exemple du Calculator, le contenu du fichier de test ressemblera au suivant :\ntests/test_calculator.cpp\n#include &lt;catch2/catch_test_macros.hpp&gt;\n#include \"../include/Calculator.h\"\n\nTEST_CASE(\"Addition\") {\n    Calculator calc;\n    REQUIRE(calc.add(2, 3) == 5);\n    REQUIRE(calc.add(-1, 1) == 0);\n}\n\nTEST_CASE(\"Subtraction\") {\n    Calculator calc;\n    REQUIRE(calc.subtract(5, 3) == 2);\n}\n\nTEST_CASE(\"Multiplication\") {\n    Calculator calc;\n    REQUIRE(calc.multiply(4, 3) == 12);\n}\n\nTEST_CASE(\"Division\") {\n    Calculator calc;\n    REQUIRE(calc.divide(10, 2) == 5);\n    REQUIRE_THROWS_AS(calc.divide(10, 0), std::invalid_argument);\n}\nIl faudra également adapter le CMakeLists.txt pour intégrer la compilation et création des tests.\ncmake_minimum_required(VERSION 3.10)\nproject(CalculatorProject)\n\nset(CMAKE_CXX_STANDARD 17)\n\nlist(APPEND CMAKE_PREFIX_PATH \"~/local/install_catch2\")\nfind_package(Catch2 3 REQUIRED)\n\ninclude_directories(include)\nadd_library(calculator src/Calculator.cpp)\n\nadd_executable(test_calculator tests/test_calculator.cpp)\ntarget_link_libraries(test_calculator calculator Catch2::Catch2WithMain)",
+    "crumbs": [
+      "CI ET TESTS",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>Structure de project</span>"
+    ]
+  },
+  {
+    "objectID": "ch-tests/tests-ci.html",
+    "href": "ch-tests/tests-ci.html",
+    "title": "30  Intégration continue (CI)",
+    "section": "",
+    "text": "L’intégration continue, ou CI, est la pratique qui consiste à intégrer toutes les modifications de votre code dans une branche d’un dépôt de code source partagé, en testant automatiquement toutes les modifications lorsque vous les validez ou les fusionnez, et en lançant automatiquement une compilation.\nL’objectif principal de la CI est de garantir le bon fonctionnement du code à chaque nouveau ajout.\nLes deux recommandations à suivre pour bien commencer sont :\n\nLivrer le code par petites itérations. Pousser ses mises à jour dans la branche principale un peu à la fois, ne pas intégrer de gros changements tout en une fois, de sorte à éviter les conflicts de code.\nConfigurer des tests automatisés. La CI permet de déclancher des tests unitaires (bon fonctionnement de chaque bout) et des tests d’intégration (bonne intégration des nouveaux bouts avec le reste du projet) au moment de l’intégration de nouveaux bouts de code.",
+    "crumbs": [
+      "CI ET TESTS",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>Intégration continue (CI)</span>"
+    ]
+  },
+  {
+    "objectID": "ch-tests/tests-eval.html",
+    "href": "ch-tests/tests-eval.html",
+    "title": "31  Evaluation",
+    "section": "",
+    "text": "Les critères suivants seront évalués :\n\nLe code comporte des tests mis en place avec la librairie catch2.",
+    "crumbs": [
+      "CI ET TESTS",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>Evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "ch-tests/tests-ci_github.html",
+    "href": "ch-tests/tests-ci_github.html",
+    "title": "32  Intégration continue (CI) avec GitHub Actions",
+    "section": "",
+    "text": "L’intégration continue avec GitHub Actions offre des workflows qui peuvent générer du code dans votre espace et exécuter vos tests.\nVous pouvez configurer votre workflow d’intégration continue pour qu’il s’exécute lorsqu’un événement GitHub se produit (par exemple, lorsque le nouveau code est poussé vers votre dépôt), lorsqu’un événement externe se produit, ou selon une planification définie.\nGitHub exécute vos tests CI et fournit les résultats de chaque test.\nLes actions de Github :\n\nsont stockées dans le répertoire .github/workflows/\nsous formes de fichiers YAML, par exemple github/workflows/helloAction.yml\n\n\nFichier YAML\nLe YAML est un langage utilisé pour coder des fichiers de configuration.\nLes fichiers YAML utilisent une indentation de style Python pour définir leur structure et marquer l’imbrication. Les caractères de tabulation ne sont pas autorisés par défaut pour assurer la portabilité sur différents systèmes, alors il faut utiliser des espaces blancs à la place. Les commentaires sont introduits par le symbole de la livre (£) ou le dièse (#). Il est recommandé d’utiliser les commentaires, car ils décrivent l’intention du code. Un fichier YAML est structuré sous la forme d’un mappage ou d’une liste qui respecte une hiérarchie basée sur l’indentation et la définition de valeurs clés. Les mappages permettent d’associer des paires clé-valeur.\n\n\nFichier YAML de Github Actions\nLes fichiers YAML de Github Actions ont des clefs spécifiques :\nname :\n\nLe nom du workflow, qui va apparaître sous l’onglets ‘Actions’.\non:\n\nDéfinit quels événements vont déclencher l’exécution d’un workflow.\nPar exemple,\non: push\nva déclencher le workflow lorsque un push est fait sur n’importe quelle branche du projet.\nSi l’on veut spécifier les branches on écrira\non:\n  push:\n    branches:\n      - 'main'\n      - 'releases/**'\nDans ce cas le workflow est exécuté lorsque un push est fait sur la branche main ou sur les branches dont le nom commence avec releases/.\njobs :\n\nListe des tâches à effectuer.\nruns-on : s\n\nLa plateforme sur laquelle s’exécute le job.\nsteps :\n\nListe des étapes d’un job.\nOn ajoute au projet :\nCalculatorProject/\n├── .github/\n│   └── workflows/\n│       └── ci.yml     👈 Fichier du workflow CI\n.github/workflows/ci.yml\nname: Build and Test\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build-and-test:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v3\n\n    - name: Install dependencies\n      run: sudo apt-get update && sudo apt-get install -y cmake g++ make\n\n    - name: Configure project\n      run: cmake -S . -B build\n\n    - name: Build project\n      run: cmake --build build\n\n    - name: Run unit tests\n      run: ./build/test_calculator\n\n\n\n\n\n\n\nÉtape\nDescription\n\n\n\n\non:\nDéclenche le workflow sur push ou pull_request vers main.\n\n\nruns-on:\nUtilise une machine Ubuntu pour exécuter le build/test.\n\n\nactions/checkout\nClone le dépôt dans l’environnement CI.\n\n\nInstall dependencies\nInstalle cmake, g++, et make (nécessaires pour la compilation).\n\n\ncmake -S . -B build\nConfigure le projet.\n\n\ncmake --build build\nCompile le projet.\n\n\n./build/test_calculator\nLance les tests unitaires.",
+    "crumbs": [
+      "CI ET TESTS",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>Intégration continue (CI) avec GitHub Actions</span>"
+    ]
   }
 ]
